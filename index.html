@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOIR MEN FASHION</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">NOIR</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Products</a>
+        <a href="#shop">Shop</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section id="home" class="home">
+    <div class="hero">
+        <h1>MEN STYLE EVOLUTION</h1>
+        <p>Streetwear • Casual • Modern Fashion</p>
+        <a href="#shop" class="btn">Shop Now</a>
+    </div>
+</section>
+
+<section id="about">
+    <h2>About NOIR</h2>
+    <p>Brand fashion pria modern dengan gaya streetwear & luxury minimal.</p>
+</section>
+
+<section id="services">
+    <h2>Our Products</h2>
+    <div class="grid">
+        <div class="card">Streetwear</div>
+        <div class="card">Formal Wear</div>
+        <div class="card">Outerwear</div>
+        <div class="card">Custom Style</div>
+    </div>
+</section>
+
+<section id="shop">
+    <h2>Shop Collection</h2>
+
+    <div class="grid">
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1520975916090-3105956dac38">
+            <h3>Black Hoodie</h3>
+            <p>Rp 199.000</p>
+            <button onclick="openCheckout('Black Hoodie', 199000)">Beli</button>
+        </div>
+
+        <div class="product">
+            <img src="https://m.media-amazon.com/images/I/61TEqdJRHnL._AC_UY350_.jpg">
+            <h3>Jaket Winter</h3>
+            <p>Rp 250.000</p>
+            <button onclick="openCheckout('Jaket Winter', 250000)">Beli</button>
+        </div>
+
+        <div class="product">
+            <img src="https://sc04.alicdn.com/kf/HTB1jE7wKXXXXXazXVXXq6xXFXXXN.jpg">
+            <h3>Jaket Denim</h3>
+            <p>Rp 21.956.800</p>
+            <button onclick="openCheckout('Jaket Denim', 21956800)">Beli</button>
+        </div>
+
+    </div>
+</section>
+
+<section id="gallery">
+    <h2>Lookbook</h2>
+    <div class="grid">
+        <img src="https://cdn.grid.id/crop/0x0:0x0/700x465/smart/filters:format(webp):quality(100)/photo/haifoto/original/83898_5-gaya-seru-outfit-cowok-dengan-turtleneck.jpg">
+        <img src="https://cdn.grid.id/crop/0x0:0x0/700x465/smart/filters:format(webp):quality(100)/photo/haifoto/original/83898_5-gaya-seru-outfit-cowok-dengan-turtleneck.jpg">
+        <img src="https://i.ytimg.com/vi/-noNr2lICoo/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDfwr9Ip8kc6tQu1gKYKDQXHNOH1Q">
+        <img src="https://i.ytimg.com/vi/-noNr2lICoo/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDfwr9Ip8kc6tQu1gKYKDQXHNOH1Q">
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Contact</h2>
+    <p>📍 Jakarta</p>
+    <p>📞 0812-3456-7890</p>
+    <p>📧 noir@fashion.com</p>
+</section>
+
+<!-- POPUP -->
+<div id="checkoutBox" class="popup">
+    <div class="popup-box">
+        <h3>Checkout Produk</h3>
+        <p id="productName"></p>
+        <p id="productPrice"></p>
+
+        <button onclick="checkout()">Checkout Sekarang</button>
+        <button onclick="closeCheckout()">Batal</button>
+    </div>
+</div>
+
+<script>
+let selectedName = "";
+let selectedPrice = 0;
+
+function openCheckout(name, price) {
+    selectedName = name;
+    selectedPrice = price;
+
+    document.getElementById("productName").innerText = name;
+    document.getElementById("productPrice").innerText = "Rp " + price;
+
+    document.getElementById("checkoutBox").style.display = "flex";
+}
+
+function closeCheckout() {
+    document.getElementById("checkoutBox").style.display = "none";
+}
+
+function checkout() {
+    let nomor = "6281234567890";
+    let pesan = `Halo saya mau order:%0AProduk: ${selectedName}%0AHarga: Rp ${selectedPrice}`;
+
+    window.open(`https://wa.me/${nomor}?text=${pesan}`, "_blank");
+
+    closeCheckout();
+}
+</script>
+
+</body>
+</html>
